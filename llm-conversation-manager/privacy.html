@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — LLM Conversation Manager</title>
+  <link rel="stylesheet" href="privacy.css">
+</head>
+<body>
+  <main>
+    <p class="eyebrow">LLM Conversation Manager</p>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Effective and last updated: August 15, 2026</p>
+
+    <section>
+      <h2>Summary</h2>
+      <p>LLM Conversation Manager processes conversation titles, conversation identifiers, source URLs, and message content only on your device so that you can select, export, or delete your own conversations on supported websites. The extension has no developer-operated server, analytics, advertising, tracking, or data sale.</p>
+    </section>
+
+    <section>
+      <h2>Data the extension handles</h2>
+      <ul>
+        <li>Conversation titles, identifiers, and source URLs shown on ChatGPT, Claude, and Gemini.</li>
+        <li>Message text and basic message roles when you request an export.</li>
+        <li>Local extraction metadata describing whether the current rendered branch used contiguous indexed-turn evidence (<code>bounded-indexed</code>) or a bounded rendered-DOM pass (<code>bounded-rendered</code>).</li>
+        <li>Opaque account, workspace, or organization identifiers exposed by the page, when available, used in memory only to detect a context change before an operation.</li>
+        <li>Your explicit selections and operation progress while the page remains open.</li>
+      </ul>
+      <p>This data may qualify as website content, personal communications, user-generated content, web browsing activity, and an opaque user identifier under Chrome Web Store definitions. Conversation text can contain sensitive information that a user chose to place in the conversation; the extension treats it as opaque content and does not classify it, profile it, or use it for any unrelated purpose. Local-only processing is still disclosed here.</p>
+    </section>
+
+    <section>
+      <h2>How data is used</h2>
+      <ul>
+        <li>To show the conversation-selection interface you requested.</li>
+        <li>To create a JSONL, Markdown, or static HTML file you requested.</li>
+        <li>To reuse a successful normalized extraction from in-page memory for up to 10 minutes when you request another output format for the same conversation.</li>
+        <li>To operate the supported website's own deletion controls after your explicit selection and confirmation.</li>
+      </ul>
+      <p>Export may open at most two inactive temporary tabs concurrently to render selected conversations. Deletion uses at most one temporary tab and remains serial. Those tabs are created by the extension, used for that operation, and then closed.</p>
+      <p>On ChatGPT, the full sweep is skipped only when the rendered indexed turns form a contiguous, non-streaming sequence that covers the rendered conversation boundaries and remains stable during a bottom-boundary probe. Otherwise, ChatGPT, Claude, and Gemini exports use one top-to-bottom rendered-DOM pass per conversation. Route, streaming, loading, overlap, and final-window checks reject an item rather than knowingly returning an unsafe partial merge. The <code>bounded-indexed</code> and <code>bounded-rendered</code> labels describe the currently rendered branch only; they do not promise an account-wide export or every branch and hidden item held by the service.</p>
+    </section>
+
+    <section>
+      <h2>Storage and retention</h2>
+      <p>Conversation content and selections are held in the relevant page's memory. After a successful export extraction, its normalized conversation can be reused for up to 10 minutes so that another JSONL, Markdown, or HTML format does not require rendering the conversation again. Expired entries are removed and not reused. The least-recently used cache is capped at 250 conversations and 64 MiB, so older entries can be removed sooner. The cache is not placed in extension storage, browser sync, cookies, IndexedDB, or a developer database, and reloading or closing the page clears its memory. Exported files are saved through your browser and remain under your control.</p>
+      <p>When a cached result is reused, the interface reports the reused count and its export metadata contains <code>cacheReused</code> and <code>cacheCapturedAt</code>. Reloading the current conversation list or the provider page invalidates reuse when you want a fresh read after changing a conversation elsewhere.</p>
+    </section>
+
+    <section>
+      <h2>Sharing and transmission</h2>
+      <p>The extension does not transmit conversation data to the developer, analytics providers, advertisers, data brokers, or any other developer-selected third party. It does not call private ChatGPT, Claude, or Gemini APIs. Export reads rendered pages, and deletion interacts only with the native controls of the service already displaying that conversation. The service provider's own handling is governed by its terms and privacy policy.</p>
+    </section>
+
+    <section>
+      <h2>Authentication information</h2>
+      <p>The extension does not read, collect, store, or transmit passwords, cookies, session tokens, or other authentication information. It does not bypass sign-in, paywalls, organization controls, rate limits, CAPTCHAs, or other service safeguards.</p>
+    </section>
+
+    <section>
+      <h2>Permissions and website access</h2>
+      <p>The extension runs only on <code>chatgpt.com</code>, <code>claude.ai</code>, and <code>gemini.google.com</code>. It requests no access to all websites and no permissions for cookies, browsing history, downloads, web requests, the debugger, or authentication. This access is used only for the user-facing conversation-management features described above.</p>
+    </section>
+
+    <section>
+      <h2>Security</h2>
+      <p>All executable code is packaged with the extension. Exported HTML escapes conversation text and contains no scripts, trackers, remote fonts, or remote resources. Destructive operations run serially and stop when a target or confirmation control cannot be verified.</p>
+    </section>
+
+    <section>
+      <h2>Chrome Web Store Limited Use</h2>
+      <p>The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements. More generally, all user data handled by this extension is used only to provide or improve its single purpose: letting users select, locally export, and delete their own AI conversations.</p>
+    </section>
+
+    <section>
+      <h2>Your choices</h2>
+      <p>You decide when to load, select, export, and delete conversations. Export and deletion never start automatically. Reloading or closing the page clears its in-page selection and export cache. Deletion requires a separate warning, an acknowledgment checkbox, and an exact typed phrase. You can stop a running queue after the currently active site action or actions finish, disable site access in Chrome, or uninstall the extension at any time.</p>
+    </section>
+
+    <section>
+      <h2>Changes and contact</h2>
+      <p>Material changes to data handling will be disclosed before the changed practice begins and will be reflected in this policy and the Chrome Web Store listing.</p>
+      <p><strong>Publisher contact:</strong> Use the verified support email or support URL displayed on this extension's Chrome Web Store listing.</p>
+    </section>
+
+    <p class="disclaimer">LLM Conversation Manager is an independent product and is not affiliated with, endorsed by, or sponsored by OpenAI, Anthropic, or Google.</p>
+  </main>
+</body>
+</html>
